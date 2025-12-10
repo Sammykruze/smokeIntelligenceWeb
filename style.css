@@ -1,0 +1,211 @@
+/* 
+----------------------------------------------------
+SMOKE INTELLIGENCE // ADVANCED AESTHETICS V6.0
+(Complex Motion Background & Enhanced Visuals)
+----------------------------------------------------
+*/
+
+/* --- 0. CSS Variables & Reset --- */
+:root {
+    /* Brand Colors */
+    --color-primary-dark: #04be62; /* Primary Green */
+    --color-primary-accent: #22d4aa; /* Bright Teal/Mint */
+    --color-secondary-signal: #c0fd71; /* Bright Lime/Chartreuse - Key Signal Color */
+    --color-text-light: #FFFFFF;
+    --color-background-dark: #0a0a0a; 
+    --color-background-mid: #141414;
+    --color-background-light: #1f1f1f;
+
+    /* Typography */
+    --font-heading: 'Rajdhani', sans-serif; 
+    --font-body: 'Poppins', sans-serif;
+    
+    /* Spacing */
+    --spacing-xxl: 6rem;
+    --spacing-lg: 3rem;
+    --spacing-md: 1.5rem;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text-light);
+    background-color: var(--color-background-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+/* --- Global Typography & Effects (Minor Glow Enhancement) --- */
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    /* Subtle Glitch/Scanline effect on the main title */
+    text-shadow: 1px 1px 0px var(--color-primary-accent), -1px -1px 0px var(--color-secondary-signal);
+}
+
+h2 {
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    margin-bottom: var(--spacing-lg);
+    color: var(--color-primary-accent);
+    text-shadow: 0 0 15px rgba(34, 212, 170, 0.6);
+}
+
+.section-title.inverted {
+    color: var(--color-secondary-signal);
+    text-shadow: 0 0 15px rgba(192, 253, 113, 0.6);
+}
+
+.highlight-signal {
+    color: var(--color-secondary-signal);
+    text-shadow: 0 0 20px rgba(192, 253, 113, 1); 
+}
+
+/* --- 2. Header & Navigation (Advanced Glassmorphism) --- */
+#main-header {
+    /* Enhanced Glassmorphism for better separation from Hero */
+    background-color: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(34, 212, 170, 0.2);
+    /* ... rest unchanged ... */
+}
+
+/* --- 3. Hero Section (Complex Motion Background) --- */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 10rem 0;
+    overflow: hidden;
+}
+
+/* NEW: Signal Field Generator Overlay */
+.data-stream-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; 
+    opacity: 0.3; 
+    
+    /* Layer 1: Fine Binary Grid (Teal) */
+    background-image: 
+        linear-gradient(90deg, rgba(34, 212, 170, 0.08) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(34, 212, 170, 0.08) 1px, transparent 1px),
+        
+    /* Layer 2: Fast Diagonal Signal Lines (Lime) */
+        linear-gradient(45deg, transparent 49.5%, rgba(192, 253, 113, 0.1) 50%, transparent 50.5%),
+        
+    /* Layer 3: Slow Horizontal Wave (Primary Green) */
+        linear-gradient(0deg, transparent 95%, rgba(4, 190, 98, 0.15) 100%);
+    
+    background-size: 50px 50px, 50px 50px, 150px 150px, 100% 50px;
+    background-repeat: repeat;
+    animation: complexDataFlow 60s linear infinite, signalWave 10s linear infinite alternate;
+}
+
+/* Keyframes for complex movement */
+@keyframes complexDataFlow {
+    /* Moves the grid and diagonal lines slowly */
+    from { background-position: 0 0, 0 0, 0 0, 0 0; }
+    to { background-position: 500px 500px, 500px 500px, 900px 900px, 0 0; }
+}
+
+@keyframes signalWave {
+    /* Moves the horizontal wave up and down */
+    0% { background-position-y: 0, 0, 0, 0; }
+    100% { background-position-y: 0, 0, 0, 100%; }
+}
+
+/* Hero Scanline/Digital Noise Effect (Subtle overlay) */
+.hero-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.1),
+        rgba(34, 212, 170, 0.02) 1px,
+        transparent 2px
+    );
+    pointer-events: none;
+    z-index: 3; /* Above the background, below the content */
+}
+
+.hero-section .container {
+    z-index: 4; /* Ensure content is on top */
+}
+
+/* --- 4. Mission & Pillars Section (Enhanced Hover) --- */
+.pillar:hover {
+    transform: translateY(-10px);
+    /* Deeper, more complex shadow */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(34, 212, 170, 0.8);
+    border-left-width: 5px; /* Visual feedback */
+}
+
+/* --- 6. Services Section (Enhanced Hover) --- */
+.service-card:hover {
+    border-color: var(--color-primary-accent);
+    box-shadow: 0 0 30px rgba(34, 212, 170, 0.8);
+    transform: scale(1.05);
+}
+
+/* --- 7. Projects Section (Enhanced Hover) --- */
+.project-item:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 25px var(--color-secondary-signal);
+    border-color: var(--color-secondary-signal);
+}
+
+/* --- 8. Values Section (Unchanged) --- */
+
+/* --- 9. Contact Section (Unchanged) --- */
+
+/* --- 13. RESPONSIVENESS PROTOCOL (Ensuring mobile performance) --- */
+@media (max-width: 900px) {
+    /* Simplify complex background on mobile for performance */
+    .data-stream-overlay {
+        opacity: 0.2;
+        background-size: 50px 50px, 50px 50px, 300px 300px, 100% 50px;
+        animation: none; /* Disable complex animation */
+    }
+    
+    .hero-section::after {
+        opacity: 0.5;
+    }
+    
+    /* ... rest of mobile styles unchanged ... */
+}
+
+@media (max-width: 500px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+}
